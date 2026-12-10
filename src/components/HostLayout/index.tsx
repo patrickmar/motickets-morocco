@@ -1,6 +1,7 @@
 // components/HostLayer.js
 import React, { useState, ChangeEvent, useEffect } from "react";
 import PhoneInput from "react-phone-number-input";
+import frLabels from "react-phone-number-input/locale/fr.json";
 import "react-phone-number-input/style.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -70,7 +71,7 @@ const HostLayer: React.FC = () => {
     about: "",
     bank: "",
     accountName: "",
-    currency: "",
+    currency: "MAD",
     sortCode: "",
     accountNo: "",
     confirmAccountNumber: "",
@@ -130,7 +131,7 @@ const HostLayer: React.FC = () => {
     e.preventDefault();
 
     if (!isValidPhoneNumber(formData.phone)) {
-      toast.error("Invalid phone number");
+      toast.error("Numéro de téléphone invalide");
       return;
     }
 
@@ -145,7 +146,7 @@ const HostLayer: React.FC = () => {
       navigate("/dashboard");
     } catch (error) {
       console.error("Failed to update host profile: ", error);
-      toast.error("Failed to update host profile. Please try again.");
+      toast.error("Échec de la mise à jour du profil de l'organisateur. Veuillez réessayer.");
     }
   };
 
@@ -182,7 +183,7 @@ const HostLayer: React.FC = () => {
                         value={formData.username}
                         onChange={handleInputChange}
                         className="block flex-1 rounded-md py-2 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                        placeholder="Enter Host Name"
+                        placeholder="Saisissez le nom de l'organisateur"
                         required
                       />
                     </div>
@@ -217,6 +218,7 @@ const HostLayer: React.FC = () => {
                   </label>
                   <PhoneInput
                     international
+                    labels={frLabels}
                     defaultCountry="MA"
                     value={formData.phone}
                     onChange={handlePhoneChange}
@@ -329,7 +331,7 @@ const HostLayer: React.FC = () => {
                       value={formData.about}
                       onChange={handleInputChange}
                       className="block w-full rounded-md bg-white py-2 text-gray-900 shadow-sm sm:text-sm sm:leading-6"
-                      placeholder="Write a few sentences about yourself or company."
+                      placeholder="Rédigez quelques phrases sur vous ou votre entreprise."
                       maxLength={250}
                       required
                     />
@@ -404,13 +406,13 @@ const HostLayer: React.FC = () => {
                       required
                     >
                       <option value="" disabled>
-                        Select currency *
+                        Sélectionnez la devise *
                       </option>
                       <option value="GBP">GBP</option>
                       <option value="NGN">NGN</option>
                       <option value="EUR">EUR</option>
                       <option value="USD">USD</option>
-                      <option value="DH">DH</option>
+                      <option value="MAD">MAD</option>
                     </select>
                   </div>
                 </div>
@@ -502,7 +504,7 @@ const HostLayer: React.FC = () => {
               type="submit"
               className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
             >
-              {isLoading ? "Submitting..." : "Submit"}
+              {isLoading ? "Envoi en cours..." : "Soumettre"}
             </button>
           )}
         </div>

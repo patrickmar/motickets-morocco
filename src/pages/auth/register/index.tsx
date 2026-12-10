@@ -17,7 +17,18 @@ interface LoginError {
 
 const Register = (props: Props) => {
   // Move the United Kingdom to the first position
-  const countriesList = Object.values(countries);
+  const countriesList: any[] = Object.entries(countries).map(
+    ([code, c]: [string, any]) => ({ ...c, code })
+  );
+  // Display country names in French; the stored value stays the English name.
+  const frenchCountryName = (code: string, fallback: string) => {
+    try {
+      const names = new (Intl as any).DisplayNames(["fr"], { type: "region" });
+      return names.of(code) || fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
   const ngIndex = countriesList.findIndex(
     (country) => country.name === "Morocco"
   );
@@ -103,7 +114,7 @@ const Register = (props: Props) => {
     }
 
     // if (!isCaptchaVerified) {
-    //   toast.error("Please verify that you are not a robot.");
+    //   toast.error("Veuillez confirmer que vous n'êtes pas un robot.");
     //   return;
     // }
 
@@ -172,7 +183,7 @@ const Register = (props: Props) => {
               </svg>
             </div>
             <h1 className="px-4 py-3 w-5/6 text-center text-gray-600 font-bold">
-              Sign up with Google
+              S'inscrire avec Google
             </h1>
           </a> */}
           <div className="mt-4 flex items-center justify-between">
@@ -228,7 +239,7 @@ const Register = (props: Props) => {
               >
                 {countriesList?.map((country) => (
                   <option key={country?.name} value={country?.name}>
-                    {country?.name}
+                    {frenchCountryName(country?.code, country?.name)}
                   </option>
                 ))}
               </select>
