@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 // import ContentWrapper from "../components/ContentWrapper";
 import Card from "../Card";
 import useFetch from "../../hooks/useFetch";
+import usePastEvents from "../../hooks/usePastEvents";
 import "./allEvents.scss";
 import ContentWrapper from "../ContentWrapper";
 import { sortEventsByDate } from "../../utils/functions";
@@ -13,9 +14,7 @@ const AllEvents = () => {
   const { data: trendingData, loading: trendingLoading } = useFetch(
     `/eventspercurrency/${currency}`
   );
-  const { data: pastData, loading: pastLoading } = useFetch(
-    `/pasteventspercurrency/${currency}`
-  );
+  const { data: pastData, loading: pastLoading } = usePastEvents();
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const eventsPerPage = 12;

@@ -111,6 +111,36 @@ export const sortEventsByDate = (events: any[]) => {
   return [...upcoming, ...ended];
 };
 
+// Events that have ended: the server's own list of past events, plus events that are
+// active, have finished, and are still within the last year. The server list can miss
+// an event (for example on the day it ends), so the site also works it out itself.
+// Very old events (test events from 2025, say) stay out.
+export const mergePastEvents = (
+  pastFromServer: any[] | undefined,
+  allEvents: any[] | undefined,
+  windowDays: number = 365
+) => {
+  const now = Date.now();
+  const oldest = now - windowDays * 24 * 60 * 60 * 1000;
+  const endOf = (e: any) => {
+    const start = eventMoment(e?.from_date, e?.from_time);
+    const end = eventMoment(e?.to_date || e?.from_date, e?.to_time || "23:59");
+    return isNaN(end) ? start : Math.max(start, end);
+  };
+  const merged: any[] = [...(pastFromServer || [])];
+  const seen = new Set(merged.map((e) => String(e?.sn ?? e?.slug)));
+  (allEvents || []).forEach((e) => {
+    if (!e || e.status !== "Active") return;
+    const end = endOf(e);
+    if (isNaN(end) || end >= now || end < oldest) return;
+    const id = String(e.sn ?? e.slug);
+    if (seen.has(id)) return;
+    seen.add(id);
+    merged.push(e);
+  });
+  return sortEventsByDate(merged);
+};
+
 // Picture addresses of an event, in order. Used so a broken first picture does not
 // hide the working ones behind it.
 export const eventImageUrls = (imgs: any[] | undefined, base: string) =>

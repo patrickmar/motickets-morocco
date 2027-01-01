@@ -1,5 +1,5 @@
-import { useState, ReactNode } from "react";
-import useFetch from "../../hooks/useFetch";
+import { ReactNode } from "react";
+import usePastEvents from "../../hooks/usePastEvents";
 import moment from "moment";
 import Img from "../LazyLoadImage";
 import PosterFallback from "../../assets/images/no-poster.png";
@@ -26,12 +26,8 @@ interface FormattedDate {
 }
 
 export default function PasteEvent() {
-  const currency = process.env.REACT_APP_CURRENCY;
  
-  const [endpoint, setEndpoint] = useState(
-    `/pasteventspercurrency/${currency}`
-  );
-  const { data, loading } = useFetch(endpoint);
+  const { data, loading } = usePastEvents();
   const eventData = data?.data as EventItem[];
  
   const imageURL = process.env.REACT_APP_IMAGEURL;
